@@ -8,8 +8,8 @@ update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
 update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
 git clone https://github.com/bitcoin/bitcoin.git
 cd bitcoin
-cmake -B build -DENABLE_WALLET=OFF
-cmake --build build --target bitcoind bitcoin-cli
+cmake -B build -DENABLE_IPC=OFF -DBUILD_GUI=OFF
+cmake --build build --target bitcoind bitcoin-cli -j"$(nproc)"
 cd ~/bitcoin/build/bin
 ./bitcoind -version
 ./bitcoin-cli -version
